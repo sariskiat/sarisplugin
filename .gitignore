@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Ablation run artifacts (throwaway clones + captured outputs)
+ablation/results/
+ablation/sandbox/
+
+# Local agent scratch
+*.local
