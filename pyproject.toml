@@ -13,7 +13,10 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q --ignore=tests/fixtures"
+markers = [
+    "slow: integration tests that spin up uv environments (init.sh gate proofs)",
+]
 
 [tool.ruff]
 line-length = 100
