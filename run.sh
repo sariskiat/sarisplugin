@@ -62,8 +62,11 @@ run_agent() {
     ( cd "$TARGET" && "$HARNESS_DIR/scripts/timeout.sh" "$AGENT_TIMEOUT" \
         claude -p "$task" \
             --append-system-prompt "$(cat "$AGENTS_DIR/$prompt_file")" \
-            --permission-mode acceptEdits \
+            --permission-mode bypassPermissions \
             --output-format json ) | tee "$outdir/${role}.json" >/dev/null
+    # NOTE: bypassPermissions is required for the autonomous loop — the agents must run
+    # git / ./init.sh / uv without a human gate. Safe because the loop runs on a feature
+    # branch in a throwaway clone (ablation) or a dedicated target, never a shared repo.
 }
 
 # Run the mechanical gate. Records its exit code for ablation capture but never aborts
